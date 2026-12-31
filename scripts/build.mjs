@@ -19,7 +19,6 @@ const pages = [
 
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const navigation = current => pages.map(page => `<a href="${page.route}"${page.route === current ? ' aria-current="page"' : ''}>${page.label}</a>`).join('\n          ');
-const breadcrumbs = page => `<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Sonic Shielding</a><span aria-hidden="true">›</span><span aria-current="page">${page.label}</span></nav>`;
 function document(page, body) {
   const canonical = new URL(page.route, origin).href;
   return `<!doctype html>
@@ -51,6 +50,13 @@ function document(page, body) {
 ${body}
     <footer class="site-footer">
       <p>Sonic Shielding Support · Beta · Version ${escape(version)}</p>
+      ${page.key === 'overview' ? `<aside class="site-partnership" aria-label="Site credits">
+        <p class="whimsy-credit">
+          <span>Website created in partnership with</span>
+          <a class="whimsy-logo-frame" href="https://ExperienceWhimsy.com" aria-label="Visit Experience Whimsy"><img class="whimsy-logo" src="/assets/whimsy/logo.png" alt="Whimsy" width="5000" height="5000" loading="lazy"></a>
+          <a class="whimsy-website-link" href="https://ExperienceWhimsy.com">ExperienceWhimsy.com</a>
+        </p>
+      </aside>` : ''}
     </footer>
   </body>
 </html>
@@ -64,7 +70,6 @@ await cp(path.join(root, 'src/styles'), path.join(output, 'styles'), { recursive
 for (const page of pages) {
   let body = await readFile(path.join(root, 'src/pages', `${page.key}.html`), 'utf8');
   body = body.replace('<main ', '<main id="main-content" tabindex="-1" ')
-    .replace('<app-breadcrumbs [items]="breadcrumbs"></app-breadcrumbs>', breadcrumbs(page))
     .replaceAll('/projects/sonic-shielding/home', '/home/')
     .replaceAll('/projects/sonic-shielding/support', '/support/')
     .replaceAll('/projects/sonic-shielding/privacy', '/privacy/')
