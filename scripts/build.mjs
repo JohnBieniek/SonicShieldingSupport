@@ -50,7 +50,7 @@ function document(page, body) {
 ${body}
     ${page.key === 'overview' ? `<aside class="site-partnership" aria-label="Site credits">
       <p class="whimsy-credit">
-        <span>Website created in partnership with</span>
+        <span>Website created by</span>
         <a class="whimsy-logo-frame" href="https://ExperienceWhimsy.com" aria-label="Visit Experience Whimsy"><img class="whimsy-logo" src="/assets/whimsy/logo.png" alt="Whimsy" width="5000" height="5000" loading="lazy"></a>
         <a class="whimsy-website-link" href="https://ExperienceWhimsy.com">ExperienceWhimsy.com</a>
       </p>

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.4 - December 31, 2026
+
+- Credit Whimsy with "Website created by" above the homepage footer.
+
 ## 1.0.3 - December 31, 2026
 
 - Move the homepage Whimsy partnership credit above the footer.
