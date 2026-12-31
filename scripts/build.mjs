@@ -32,7 +32,7 @@ function document(page, body) {
     <meta name="theme-color" content="#24568a">
     <title>${escape(page.title)}</title>
     <link rel="canonical" href="${escape(canonical)}">
-    <link rel="icon" type="image/png" href="/assets/projects/sonic-shielding/logo.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/projects/sonic-shielding/shield-icon-32.png">
     <link rel="stylesheet" href="/styles/base.css">
     <link rel="stylesheet" href="/styles/${page.style}">
     <script src="/site.js" defer></script>
@@ -41,7 +41,7 @@ function document(page, body) {
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
       <div class="site-header-inner">
-        <a class="site-brand" href="/"><img src="/assets/projects/sonic-shielding/logo.png" alt="" width="40" height="40"><span>${escape(config.name)}</span></a>
+        <a class="site-brand" href="/"><img src="/assets/projects/sonic-shielding/shield-icon-128.png" alt="" width="40" height="40"><span>${escape(config.name)}</span></a>
         <span class="beta-badge">Beta</span>
         <nav class="site-nav" aria-label="Main navigation">
           ${navigation(page.route)}
@@ -51,7 +51,6 @@ function document(page, body) {
 ${body}
     <footer class="site-footer">
       <p>Sonic Shielding Support · Beta · Version ${escape(version)}</p>
-      <nav aria-label="Footer navigation"><a href="/support/">Get support</a><a href="/privacy/">Privacy policy</a><a href="${escape(config.repository)}" target="_blank" rel="noopener noreferrer">Website repository</a></nav>
     </footer>
   </body>
 </html>
