@@ -48,15 +48,15 @@ function document(page, body) {
       </div>
     </header>
 ${body}
+    ${page.key === 'overview' ? `<aside class="site-partnership" aria-label="Site credits">
+      <p class="whimsy-credit">
+        <span>Website created in partnership with</span>
+        <a class="whimsy-logo-frame" href="https://ExperienceWhimsy.com" aria-label="Visit Experience Whimsy"><img class="whimsy-logo" src="/assets/whimsy/logo.png" alt="Whimsy" width="5000" height="5000" loading="lazy"></a>
+        <a class="whimsy-website-link" href="https://ExperienceWhimsy.com">ExperienceWhimsy.com</a>
+      </p>
+    </aside>` : ''}
     <footer class="site-footer">
       <p>Sonic Shielding Support · Beta · Version ${escape(version)}</p>
-      ${page.key === 'overview' ? `<aside class="site-partnership" aria-label="Site credits">
-        <p class="whimsy-credit">
-          <span>Website created in partnership with</span>
-          <a class="whimsy-logo-frame" href="https://ExperienceWhimsy.com" aria-label="Visit Experience Whimsy"><img class="whimsy-logo" src="/assets/whimsy/logo.png" alt="Whimsy" width="5000" height="5000" loading="lazy"></a>
-          <a class="whimsy-website-link" href="https://ExperienceWhimsy.com">ExperienceWhimsy.com</a>
-        </p>
-      </aside>` : ''}
     </footer>
   </body>
 </html>

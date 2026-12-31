@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3 - December 31, 2026
+
+- Move the homepage Whimsy partnership credit above the footer.
+
 ## 1.0.2 - December 31, 2026
 
 - Remove breadcrumbs from every page.
