@@ -1,0 +1,7 @@
+{
+  "name": "Sonic Shielding Support",
+  "origin": "https://sonic-shielding-support-beta.johnbieniekgt.workers.dev",
+  "repository": "https://github.com/JohnBieniek/SonicShieldingSupport",
+  "extensionRepository": "https://github.com/JohnBieniek/SonicShielding",
+  "beta": true
+}

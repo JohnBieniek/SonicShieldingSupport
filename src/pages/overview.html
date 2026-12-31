@@ -1,0 +1,106 @@
+<main class="sonic-page">
+  <app-breadcrumbs [items]="breadcrumbs"></app-breadcrumbs>
+
+  <div class="page-shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">A more comfortable way to listen</p>
+        <h1><span>Take the sharp edges</span><span> off browser audio.</span></h1>
+        <p class="lede">
+          Sonic Shielding is a Chrome and Brave extension for people with migraines, sensitive
+          hearing, or anyone who wants sudden and piercing sounds to feel less disruptive.
+        </p>
+        <p class="publication-notice">
+          This extension is currently in the process of being published. It is under review by
+          Google. Once the extension has been approved by Google a link will be provided here so
+          you can add it to your browser.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="/assets/projects/sonic-shielding/sonic-shielding-ad.mp4" target="_blank" rel="noopener noreferrer">View the ad</a>
+          <a class="button secondary" href="https://github.com/JohnBieniek/SonicShielding" target="_blank" rel="noopener noreferrer">View the code</a>
+        </div>
+      </div>
+
+      <div class="hero-video">
+        <video id="sonic-hero-video" autoplay muted [muted]="true" loop playsinline preload="metadata" aria-label="Sonic Shielding video advertisement playing silently">
+          <source src="/assets/projects/sonic-shielding/sonic-shielding-ad.mp4" type="video/mp4" />
+        </video>
+        <p>Video advertisement · Autoplays silently</p>
+      </div>
+    </section>
+
+    <nav class="section-nav" aria-label="Sonic Shielding pages">
+      <a href="/projects/sonic-shielding/home"><strong>Extension home</strong><span>Setup, features, and browser requirements</span></a>
+      <a href="/projects/sonic-shielding/support"><strong>Support</strong><span>Troubleshooting and help</span></a>
+      <a href="/projects/sonic-shielding/privacy"><strong>Privacy policy</strong><span>How data and audio are handled</span></a>
+    </nav>
+
+    <section class="promise-strip" aria-label="Sonic Shielding highlights">
+      <article><strong>Local by design</strong><span>Audio is processed on your device—never recorded or uploaded.</span></article>
+      <article><strong>Per-tab control</strong><span>Protect the browser tabs you choose and keep listening as you switch.</span></article>
+      <article><strong>Comfort, not silence</strong><span>Target harsh sounds while keeping speech and useful audio recognizable.</span></article>
+    </section>
+
+    <section id="how-it-works" class="processing-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Inside the audio engine</p>
+          <h2>Protection that responds to the sound itself.</h2>
+        </div>
+        <p>
+          A real-time Web Audio processor analyzes short windows of each protected tab, identifies
+          risky patterns, and applies only the reduction that the selected comfort profile calls for.
+        </p>
+      </div>
+
+      <div class="feature-grid">
+        <article>
+          <h3>Frequency-based softening</h3>
+          <p>Nine peaking biquad filters are centered at 63, 125, 250, 500, 1,000, 2,000, 4,000, 8,000, and 12,000 Hz. Each saved reduction is converted to decibels and new filter coefficients, giving the listener persistent per-band control without applying one blanket volume cut.</p>
+        </article>
+        <article>
+          <h3>Beep and tone detection</h3>
+          <p>A 1,024-sample Hann-windowed FFT runs every 256 samples. Local spectral peaks are compared with neighboring bins in decibels, then ranked by prominence. Sensitivity, the protected-frequency floor, and speech preservation all change the threshold used to accept a candidate.</p>
+        </article>
+        <article>
+          <h3>Adaptive notch filtering</h3>
+          <p>Tonal candidates are grouped in roughly 80 Hz regions and normally must persist across consecutive analysis frames. Up to six second-order notch filters track confirmed frequencies, attack in about 4 ms, and fade out over the listener’s 40–250 ms release setting.</p>
+        </article>
+        <article>
+          <h3>Alarm-signature reduction</h3>
+          <p>Aggressive mode looks for multiple stable tonal components instead of reacting to a single peak. Once confirmed, it widens the notch filters, shortens attack to about 2 ms, and can duck the complete signal by up to 80% of the selected tonal strength until the signature clears.</p>
+        </article>
+        <article>
+          <h3>Speech preservation</h3>
+          <p>The default path adds 2 dB to the prominence requirement and will not treat ordinary voiced harmonics as an alarm. Whole-signal ducking requires at least three peaks stable for six frames, including two above 5 kHz and one above 9 kHz.</p>
+        </article>
+        <article>
+          <h3>Peak limiting and look-ahead</h3>
+          <p>A separate per-channel envelope follower catches broadband clicks, impacts, and bursts against the configured digital ceiling. A 40 ms delay provides analysis time; the limiter uses a roughly 1 ms attack and 80 ms recovery so peaks are reduced before they reach the output.</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="screenshot-pair">
+      <figure class="screenshot-section"><figcaption><p class="eyebrow">Get set up</p><h2>Pin the extension and start protecting a tab.</h2></figcaption><img src="/assets/projects/sonic-shielding/quick-setup.png" alt="Sonic Shielding quick setup screen" loading="lazy" /></figure>
+      <figure class="screenshot-section"><figcaption><p class="eyebrow">Choose each tab</p><h2>Protection stays explicit and under your control.</h2></figcaption><img src="/assets/projects/sonic-shielding/extension-toggle.png" alt="Sonic Shielding extension toggle" loading="lazy" /></figure>
+    </div>
+    <figure class="screenshot-section"><figcaption><p class="eyebrow">Shape the response</p><h2 class="response-heading"><span>Balance tonal, peak, alarm,</span> <span>and speech-safe behavior.</span></h2></figcaption><img src="/assets/projects/sonic-shielding/how-it-works.png" alt="Sonic Shielding audio protection controls" loading="lazy" /></figure>
+    <figure class="screenshot-section"><figcaption><p class="eyebrow">Fine-tune frequencies</p><h2>Save a local nine-band comfort profile.</h2></figcaption><img src="/assets/projects/sonic-shielding/comfort-profile.png" alt="Sonic Shielding frequency comfort profile" loading="lazy" /></figure>
+
+    <section class="privacy-section">
+      <div><p class="eyebrow">Private by architecture</p><h2>Your audio stays on your device.</h2></div>
+      <p>Processing happens locally in the browser. Sonic Shielding does not record audio, upload it, or send it to a remote analysis service. It also releases processing resources while protected audio is silent.</p>
+    </section>
+
+    <section class="closing-section">
+      <div><p class="eyebrow">Explore Sonic Shielding</p><h2>See the implementation or watch the full ad.</h2></div>
+      <div class="closing-actions">
+        <a class="button primary" href="https://github.com/JohnBieniek/SonicShielding" target="_blank" rel="noopener noreferrer">View repo</a>
+        <a class="button secondary" href="/assets/projects/sonic-shielding/sonic-shielding-ad.mp4" target="_blank" rel="noopener noreferrer">Watch video</a>
+      </div>
+    </section>
+
+    <p class="disclaimer">Sonic Shielding is a comfort tool, not a medical device or a guarantee that migraine symptoms will be prevented.</p>
+  </div>
+</main>

@@ -1,0 +1,21 @@
+{
+  "name": "sonic-shielding-support",
+  "version": "1.0.0",
+  "description": "Standalone Sonic Shielding setup, support, and privacy website.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "verify": "node scripts/verify.mjs",
+    "check": "npm run build && npm run verify",
+    "dev": "npm run build && wrangler dev",
+    "deploy:beta": "npm run check && wrangler deploy",
+    "deploy:check": "npm run check && wrangler deploy --dry-run"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "wrangler": "4.135.0"
+  }
+}
