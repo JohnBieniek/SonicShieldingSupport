@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.6 - January 1, 2027
+
+- Add a prominent Chrome Web Store link to the main page so visitors can get the extension.
+- Replace the outdated review notice with its availability for Chrome and Brave.
+
 ## 1.0.4 - December 31, 2026
 
 - Credit Whimsy with "Website created by" above the homepage footer.
