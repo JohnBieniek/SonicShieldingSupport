@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.7 - January 1, 2027
+
+- Give the homepage's "View the ad" button a light blue background.
+- Remove duplicate homepage navigation cards while retaining the title bar navigation.
+- Keep the title bar visible while scrolling.
+- Shorten the title bar brand to "Sonic Shielding" and add its name to the extension home page eyebrow.
+
 ## 1.0.6 - January 1, 2027
 
 - Add a prominent Chrome Web Store link to the main page so visitors can get the extension.

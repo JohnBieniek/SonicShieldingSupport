@@ -1,6 +1,6 @@
 {
   "name": "sonic-shielding-support",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "description": "Standalone Sonic Shielding setup, support, and privacy website.",
   "private": true,
   "type": "module",

@@ -40,7 +40,7 @@ function document(page, body) {
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
       <div class="site-header-inner">
-        <a class="site-brand" href="/"><img src="/assets/projects/sonic-shielding/shield-icon-128.png" alt="" width="40" height="40"><span>${escape(config.name)}</span></a>
+        <a class="site-brand" href="/"><img src="/assets/projects/sonic-shielding/shield-icon-128.png" alt="" width="40" height="40"><span>Sonic Shielding</span></a>
         <span class="beta-badge">Beta</span>
         <nav class="site-nav" aria-label="Main navigation">
           ${navigation(page.route)}

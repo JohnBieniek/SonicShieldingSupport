@@ -22,6 +22,7 @@ h2 { margin: 0; font-size: clamp(1.9rem, 3.2vw, 3.3rem); line-height: 1.05; lett
 .button { min-width: 150px; border-radius: .55rem; }
 .button.primary { color: #fff; border-color: var(--primary); background: var(--primary); }
 .button.secondary { color: var(--primary-dark); border-color: #9eb2c7; background: #fff; }
+.button.ad-button { color: var(--primary-dark); border-color: #9eb2c7; background: #add8e6; }
 .hero-video { overflow: hidden; border: 1px solid #b9c8d8; border-radius: .85rem; background: #07172a; box-shadow: 0 22px 50px rgba(36, 86, 138, .18); }
 .hero-video video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .hero-video p { margin: 0; padding: .7rem 1rem; color: #d8ebe8; font-size: .82rem; }
